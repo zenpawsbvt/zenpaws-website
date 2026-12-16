@@ -62,6 +62,7 @@ function planTable(key, g = prices) {
 }
 
 const priceToken = html => html
+  .replace(/\{\{include:([\w-]+)\}\}/g, (_, f) => readFileSync(join(src, f + '.html'), 'utf8'))
   .replace(/\{\{prices:feline:([\w-]+)\}\}/g, (_, k) => serviceTable(k, prices.feline))
   .replace(/\{\{prices:felineplan:([\w-]+)\}\}/g, (_, k) => planTable(k, prices.feline))
   .replace(/\{\{prices:felinepawdicure:(member|nonmember)\}\}/g, (_, w) => money(prices.feline.pawdicure[w]))
