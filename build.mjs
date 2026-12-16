@@ -15,17 +15,17 @@ const prices = JSON.parse(readFileSync(join(src, 'prices.json'), 'utf8'));
 
 // ---- Price tables, generated from src/prices.json ----
 const money = n => (n == null ? '<span class="na">n/a</span>' : '$' + n.toLocaleString('en-US', Number.isInteger(n) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
-const perVisit = (key, who, coat, i) =>
-  key === 'pawdicure' ? prices.pawdicure[who] : prices.services[key][who][coat]?.[i] ?? null;
-const hasHeavy = key => key !== 'pawdicure' && !!prices.services[key]?.member.heavy;
+const perVisit = (key, who, coat, i, g = prices) =>
+  key === 'pawdicure' ? g.pawdicure[who] : g.services[key][who][coat]?.[i] ?? null;
+const hasHeavy = (key, g = prices) => key !== 'pawdicure' && !!g.services[key]?.member.heavy;
 
-function serviceTable(key) {
-  const svc = prices.services[key];
-  const heavy = hasHeavy(key);
+function serviceTable(key, g = prices) {
+  const svc = g.services[key];
+  const heavy = hasHeavy(key, g);
   const head = heavy
     ? '<tr><th rowspan="2">Size</th><th colspan="2">Member</th><th colspan="2">Non-member</th></tr><tr><th>Single coat</th><th>Heavy or double</th><th>Single coat</th><th>Heavy or double</th></tr>'
     : '<tr><th>Size</th><th>Member</th><th>Non-member</th></tr>';
-  const rows = prices.sizes.map((size, i) => {
+  const rows = g.sizes.map((size, i) => {
     const cells = heavy
       ? [svc.member.single[i], svc.member.heavy[i], svc.nonmember.single[i], svc.nonmember.heavy[i]]
       : [svc.member.single[i], svc.nonmember.single[i]];
@@ -34,25 +34,25 @@ function serviceTable(key) {
   return `<div class="ptable"><table><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
 }
 
-function planNumbers(plan, coat, i) {
+function planNumbers(plan, coat, i, g = prices) {
   let member = 0, non = 0;
   for (const [k, n] of plan.visits) {
-    const c = hasHeavy(k) ? coat : 'single';
-    const m = perVisit(k, 'member', c, i), x = perVisit(k, 'nonmember', c, i);
+    const c = hasHeavy(k, g) ? coat : 'single';
+    const m = perVisit(k, 'member', c, i, g), x = perVisit(k, 'nonmember', c, i, g);
     if (m == null || x == null) return null;
     member += m * n; non += x * n;
   }
-  const dc = hasHeavy(plan.deposit) ? coat : 'single';
-  const deposit = perVisit(plan.deposit, 'member', dc, i);
+  const dc = hasHeavy(plan.deposit, g) ? coat : 'single';
+  const deposit = perVisit(plan.deposit, 'member', dc, i, g);
   return { deposit, monthly: Math.round(((member - deposit) / 11) * 100) / 100, annual: member, saves: non - member };
 }
 
-function planTable(key) {
-  const plan = prices.plans[key];
-  const coats = plan.visits.some(([k]) => hasHeavy(k)) ? ['single', 'heavy'] : ['single'];
+function planTable(key, g = prices) {
+  const plan = g.plans[key];
+  const coats = plan.visits.some(([k]) => hasHeavy(k, g)) ? ['single', 'heavy'] : ['single'];
   return coats.map(coat => {
-    const rows = prices.sizes.map((size, i) => {
-      const n = planNumbers(plan, coat, i);
+    const rows = g.sizes.map((size, i) => {
+      const n = planNumbers(plan, coat, i, g);
       if (!n) return `<tr><th scope="row">${size}</th><td colspan="4"><span class="na">n/a</span></td></tr>`;
       return `<tr><th scope="row">${size}</th><td>${money(n.deposit)}</td><td>$${n.monthly.toFixed(2)}</td><td>${money(n.annual)}</td><td>${money(n.saves)}</td></tr>`;
     }).join('');
@@ -62,6 +62,9 @@ function planTable(key) {
 }
 
 const priceToken = html => html
+  .replace(/\{\{prices:feline:([\w-]+)\}\}/g, (_, k) => serviceTable(k, prices.feline))
+  .replace(/\{\{prices:felineplan:([\w-]+)\}\}/g, (_, k) => planTable(k, prices.feline))
+  .replace(/\{\{prices:felinepawdicure:(member|nonmember)\}\}/g, (_, w) => money(prices.feline.pawdicure[w]))
   .replace(/\{\{prices:service:([\w-]+)\}\}/g, (_, k) => serviceTable(k))
   .replace(/\{\{prices:plan:([\w-]+)\}\}/g, (_, k) => planTable(k))
   .replace(/\{\{prices:pawdicure:(member|nonmember)\}\}/g, (_, w) => money(prices.pawdicure[w]))
