@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{name}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:image" content="{{url}}/img/wynn-hero.jpg">
+<link rel="icon" href="img/logo-paw.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"PetGrooming","name":"Zen Paws Pet Spa","description":"Holistic dog and cat grooming and wellness in Burlington, Vermont.","url":"https://zenpawsbtv.love","telephone":"+1-802-862-5334","image":"https://zenpawsbtv.love/img/wynn-hero.jpg","address":{"@type":"PostalAddress","streetAddress":"1127 North Avenue, Suite 10","addressLocality":"Burlington","addressRegion":"VT","postalCode":"05408","addressCountry":"US"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="rainbow"></div>
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="index.html">
+      <img src="img/logo-paw.png" alt="" width="40" height="40">
+      <span>Zen Paws Pet Spa</span>
+    </a>
+    <nav aria-label="Main" class="links">{{nav}}</nav>
+    <a class="btn book" href="{{bookUrl}}">Book now</a>
+    <details class="menu">
+      <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+      <nav aria-label="Mobile">{{nav}}<a class="btn book" href="{{bookUrl}}">Book in the Pet Parent Portal</a></nav>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+{{body}}
+</main>
+
+<footer class="band site">
+  <div class="wrap fgrid">
+    <div>
+      <div class="flogo"><img src="img/logo-full.png" alt="Zen Paws Pet Spa logo"></div>
+      <p>Holistic Grooming &amp; Wellness<br>Mind &bull; Body &bull; Spirit &bull; Paw</p>
+      <p class="motto">Humanity Over Vanity.<br>The Pack takes care of the Pride.</p>
+    </div>
+    <div>
+      <h3>Visit the Zen Den</h3>
+      <p>{{street}}<br>{{city}}<br><a href="{{mapUrl}}">Get directions</a></p>
+      <h3>Hours</h3>
+      <p>{{tbd:Business hours coming soon}}</p>
+    </div>
+    <div>
+      <h3>Reach us</h3>
+      <p>Call <a href="{{phoneHref}}">{{phone}}</a><br>Text <a href="{{textHref}}">{{text}}</a><br>{{tbd:Email address to confirm}}</p>
+      <h3>Follow along</h3>
+      <p>{{tbd:Facebook link}} &middot; {{tbd:Instagram link}}</p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <p class="flinks">
+        <a href="services.html">Services</a><a href="memberships.html">Memberships</a><a href="cats.html">Cats</a><a href="about.html">About</a><a href="philosophy.html">Our Philosophy</a><a href="new-clients.html">New Clients</a><a href="policies.html">Policies</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a>
+      </p>
+    </div>
+  </div>
+  <p class="wrap small">&copy; {{year}} Zen Paws Pet Spa, Burlington, Vermont. A welcoming space for every pet parent.</p>
+</footer>
+<div class="rainbow"></div>
+<script src="site.js" defer></script>
+</body>
+</html>
