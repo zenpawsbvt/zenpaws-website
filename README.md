@@ -39,5 +39,10 @@ yellow highlighted note. Search for `tbd:` to find them all before launch.
 - Build command: `node build.mjs`
 - Build output directory: `dist`
 
+If Cloudflare sets this up as a Worker (it asks for build, deploy, and
+preview commands), use build `node build.mjs`, deploy `npx wrangler deploy`,
+and preview `npx wrangler versions upload`. `wrangler.jsonc` tells it to
+serve the `dist` folder. The Worker must be named `zenpaws-website`.
+
 Cloudflare serves `services.html` at `/services` automatically.
 `src/_headers` adds basic security headers, and `dist/sitemap.xml` is generated on each build.

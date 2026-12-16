@@ -1,0 +1,10 @@
+// Cloudflare settings for hosting the site as static files.
+// Build command: node build.mjs   Deploy command: npx wrangler deploy
+{
+  "name": "zenpaws-website",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
