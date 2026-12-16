@@ -86,6 +86,7 @@ const navItems = [
   ['new', 'new-clients.html', 'New Clients'],
   ['policies', 'policies.html', 'Policies'],
   ['faq', 'faq.html', 'FAQ'],
+  ['affiliates', 'affiliates.html', 'Affiliates'],
   ['contact', 'contact.html', 'Contact'],
 ];
 
