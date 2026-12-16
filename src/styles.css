@@ -44,7 +44,7 @@ header.site{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:
 .menu nav a:not(.btn){padding:10px 8px;font-size:17px;border-bottom:1px solid var(--line)}
 .menu nav a[aria-current]{color:var(--ink);font-weight:700}
 .menu nav .btn{margin-top:12px}
-@media(max-width:1180px){.links{display:none}.menu{display:block}}
+@media(max-width:1260px){.links{display:none}.menu{display:block}}
 @media(max-width:480px){.nav{gap:10px}.brand{font-size:17px;gap:8px}.brand img{width:34px;height:34px}header.site>.nav>.btn.book{min-height:42px;padding:0 14px;font-size:15px}}
 @media(max-width:350px){.brand span{display:none}}
 
