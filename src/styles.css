@@ -117,7 +117,7 @@ header.site{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:
 .reach a{white-space:nowrap}
 
 /* service ladder */
-.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end;height:400px;margin-top:26px}
+.ladder{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;align-items:end;height:420px;margin-top:26px}
 .st{background:var(--step);border-radius:10px 10px 0 0;padding:12px 10px;display:flex;flex-direction:column;border-top:4px solid var(--c);text-decoration:none}
 .st b{font-family:Fraunces,serif;font-size:17px;font-weight:650;line-height:1.1;display:block}
 .st span{font-size:13px;color:var(--soft);line-height:1.35;display:block;margin-top:6px}
@@ -191,7 +191,9 @@ footer.site a{color:#fff}
 
 @media(max-width:900px){
   .hero .wrap,.two{grid-template-columns:minmax(0,1fr)}
-  .ladder{height:340px}
+  .ladder{display:flex;flex-direction:column;height:auto;gap:5px;align-items:stretch}
+  .st{border-radius:0 10px 10px 0;border-top:0;border-left:4px solid var(--c);width:var(--w);padding:9px 12px}
+  .ladcap{display:none}
   .fgrid{grid-template-columns:1fr 1fr}
   .values,.contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .steps.four{grid-template-columns:repeat(2,minmax(0,1fr))}
