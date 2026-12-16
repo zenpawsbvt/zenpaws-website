@@ -206,3 +206,20 @@ footer.site a{color:#fff}
   .prose p,.prose li{font-size:17px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* price tables */
+.ptable{overflow-x:auto;margin:10px 0 18px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.ptable table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.ptable th,.ptable td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.ptable tr:last-child th,.ptable tr:last-child td{border-bottom:0}
+.ptable thead th{font-size:13px;font-weight:700;color:var(--soft);background:var(--card)}
+.ptable th[scope=row],.ptable thead tr:first-child th:first-child{text-align:left;font-weight:500;white-space:normal}
+.ptable .na{color:var(--soft);font-size:13px}
+.pcap{font-weight:700;font-size:15px;margin:14px 0 0}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;margin-top:20px}
+.pgrid h3{margin-top:10px}
+.prices details{border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
+.prices summary{cursor:pointer;font-weight:700;color:var(--lake)}
+:root .prices summary{color:light-dark(#0b4f5a,#8fd6e0)}
+@media(max-width:900px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.ptable table{font-size:14px}.ptable th,.ptable td{padding:7px 7px}}

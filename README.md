@@ -14,6 +14,8 @@ src/
   layout.html     shared header, navigation, and footer
   styles.css      all styling (turquoise + lilac, Fraunces + Figtree)
   site.js         photo gallery arrows, phone menu
+  prices.json     price list and membership plans (copy each year from the Service Price Spreadsheet);
+                  the price tables and membership deposits, monthly payments, and savings are built from it
   pages/*.html    one file per page; first line holds the page title and description
 img/              photos and logo
 ```
