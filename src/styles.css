@@ -228,3 +228,19 @@ footer.site a{color:#fff}
 :root .prices summary{color:light-dark(#0b4f5a,#8fd6e0)}
 @media(max-width:900px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.ptable table{font-size:14px}.ptable th,.ptable td{padding:7px 7px}}
+
+/* Pack profiles */
+.pup .more{margin-top:8px;font-size:14px}
+.profile{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(20px,4vw,56px);border-top:4px solid var(--turq);padding-top:28px;scroll-margin-top:90px}
+.profile+.profile{margin-top:48px}
+.phead .face{width:140px;height:140px;border-radius:50%;background:var(--step);display:grid;place-items:center;overflow:hidden;margin-bottom:14px}
+.phead .face img{width:100%;height:100%;object-fit:cover}
+.phead .face.blank img{width:72px;height:72px;object-fit:contain;opacity:.55}
+.phead h2{margin-bottom:.2em}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px;margin:22px 0 0}
+.qa dt{font-weight:700;font-size:15px;color:var(--lake)}
+:root .qa dt{color:light-dark(#0b4f5a,#8fd6e0)}
+.qa dd{margin:4px 0 0;font-size:16px}
+.qamore{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+.qamore summary{cursor:pointer;font-weight:700;color:var(--coral)}
+@media(max-width:760px){.profile{grid-template-columns:minmax(0,1fr)}.phead{display:flex;gap:16px;align-items:center}.phead .face{width:88px;height:88px;margin:0}.qa{grid-template-columns:minmax(0,1fr)}}
